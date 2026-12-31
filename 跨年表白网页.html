@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨年快乐，我的宝宝</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      width: 100%
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1a1033 0%, #2d1b4e 45%, #4a1942 100%);
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #sky {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 5;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 34px 20px 70px
+    }
+
+    /* 顶部倒计时 */
+    .top {
+      text-align: center;
+      margin-bottom: 26px
+    }
+
+    .top .tag {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #ffd9e6;
+      border: 1px solid rgba(255, 182, 213, .5);
+      padding: 6px 16px;
+      border-radius: 30px;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, .06)
+    }
+
+    h1 {
+      font-size: clamp(28px, 7.5vw, 42px);
+      line-height: 1.35;
+      background: linear-gradient(90deg, #ffd1dc, #fff3b0, #ffc2e2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px
+    }
+
+    .sub {
+      font-size: 15px;
+      color: rgba(255, 255, 255, .72);
+      letter-spacing: 1px
+    }
+
+    .count {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .count div {
+      min-width: 66px;
+      padding: 10px 6px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .09);
+      border: 1px solid rgba(255, 255, 255, .16);
+      backdrop-filter: blur(6px)
+    }
+
+    .count b {
+      display: block;
+      font-size: 22px;
+      color: #ffd9e6;
+      font-variant-numeric: tabular-nums
+    }
+
+    .count span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .6)
+    }
+
+    .done {
+      margin-top: 20px;
+      font-size: 19px;
+      color: #ffe08a;
+      animation: pulse 1.6s ease-in-out infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.06)
+      }
+    }
+
+    /* 卡片 */
+    .card {
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 24px;
+      padding: 26px 22px;
+      margin-top: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 44px rgba(0, 0, 0, .32);
+      animation: up .9s ease both
+    }
+
+    .card:nth-of-type(2) {
+      animation-delay: .15s
+    }
+
+    .card:nth-of-type(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(26px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .card h2 {
+      font-size: 19px;
+      color: #ffd9e6;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .card h2::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(#ff8fb1, #ffc2e2)
+    }
+
+    .letter p {
+      font-size: 16px;
+      line-height: 2.05;
+      color: rgba(255, 255, 255, .9);
+      text-indent: 2em;
+      margin-bottom: 14px
+    }
+
+    .letter p:last-child {
+      margin-bottom: 0
+    }
+
+    .letter .em {
+      color: #ffd9e6;
+      font-weight: 600;
+      text-indent: 0;
+      text-align: center;
+      margin-top: 22px
+    }
+
+    .sign {
+      text-align: right;
+      margin-top: 22px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, .7);
+      line-height: 1.9
+    }
+
+    /* 约定 */
+    .list {
+      list-style: none
+    }
+
+    .list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, .16);
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: rgba(255, 255, 255, .88)
+    }
+
+    .list li:last-child {
+      border-bottom: none
+    }
+
+    .list i {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff8fb1, #ffb37d);
+      color: #3a1030;
+      font-style: normal;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 3px
+    }
+
+    /* 按钮 */
+    .btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 28px
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-family: inherit;
+      padding: 14px 30px;
+      border-radius: 50px;
+      color: #fff;
+      background: linear-gradient(90deg, #ff6b95, #ff4d7d);
+      box-shadow: 0 10px 26px rgba(255, 77, 125, .45);
+      transition: transform .18s ease
+    }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .28);
+      box-shadow: none
+    }
+
+    .btn:active {
+      transform: scale(.95)
+    }
+
+    .foot {
+      text-align: center;
+      margin-top: 34px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .5);
+      letter-spacing: 1px
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      z-index: 4;
+      pointer-events: none;
+      animation: rise linear forwards
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) scale(.6);
+        opacity: 0
+      }
+
+      15% {
+        opacity: 1
+      }
+
+      100% {
+        transform: translateY(-105vh) scale(1.25);
+        opacity: 0
+      }
+    }
+
+    @media(max-width:420px) {
+      .letter p {
+        font-size: 15.5px;
+        line-height: 2
+      }
+    }
+  </style>
+</head>
+
+<body><canvas id="sky"></canvas>
+  <div class="wrap">
+    <div class="top">
+      <div class="tag">2026 → 2027</div>
+      <h1>跨年快乐，<br>我最爱的人</h1>
+      <div class="sub">To：<span id="nick" contenteditable="true"
+          ;outline:none">宝宝</span></div>
+      <div class="count" id="count">
+        <div><b id="d">0</b><span>天</span></div>
+        <div><b id="h">0</b><span>时</span></div>
+        <div><b id="m">0</b><span>分</span></div>
+        <div><b id="s">0</b><span>秒</span></div>
+      </div>
+      <div class="done" id="done" style="display:none">🎉 2027 到啦，新年快乐！</div>
+    </div>
+    <div class="card">
+      <h2>写给你的一封信</h2>
+      <div class="letter">
+        <p>今天是这一年的最后一天，这一年发生了很多事，但此刻我只想告诉你</p>
+          <p style="text-align:center; font-size:1.5em; color:rgb(255, 88, 88);">我爱你😘😘😘❤️</p>
+        <p>
+          这一年好像什么都没做，就只是和你待在一起。可偏偏是这些平平常常的日子，让我觉得最舍不得。不想跨年，不想倒数，只想你在我旁边。
+        </p>
+        <p>以前我总觉得，喜欢一个人是很轰轰烈烈的事。后来遇见你才明白，喜欢其实是很多很小的事：是看到好看的晚霞想拍给你，是吃到好吃的东西想留一半，是深夜聊天时明明困得不行，还舍不得先说晚安。</p>
+        <p>谢谢你。谢谢你在我情绪不好的时候没有走开，谢谢你愿意听我说那些没营养的废话，谢谢你让我知道，原来被人放在心上，是这么温暖的一件事。</p>
+        <p>我不敢保证未来每一天都顺顺利利，但我想认真地告诉你：只要你还愿意牵我的手，我就想一直走下去。跨年的烟花只有一瞬，可我想和你一起看的，是很多很多个新年。</p>
+        <p>所以，新的一年，请多指教。愿我们依然并肩，一起看烟火，一起迎晨光，一起把每一个平凡的日子，过成只属于我们的浪漫。</p>
+        <p class="em">新年快乐，我爱你。<br>今年、明年、年年。</p>
+        <div class="sign">永远喜欢你的<br><span contenteditable="true"
+          ;outline:none">李小乖</span><br>2026.12.31</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>新的一年，我们的约定</h2>
+      <ul class="list">
+        <li><i>1</i><span>少吵架，多拥抱。就算真的闹别扭，也绝不让情绪过夜。😘</span></li>
+        <li><i>2</i><span>一起去做那些一直说要做的事(●'◡'●)</span></li>
+        <li><i>3</i><span>好好照顾彼此的身体，也好好照顾我们的心。明年这个时候，还要在一起倒数。</span></li>
+        <li><i>4</i><span>你一定要好好备考😊</span></li>
+      </ul>
+    </div>
+    <div class="btns"> <button class="btn" onclick="burst()">点一下，放一场烟花</button> <button class="btn ghost"
+        onclick="say()">再说一次</button> </div>
+    <div class="foot">🎆 这个跨年夜，只想和你一起 🎆</div>
+  </div>
+  <script>/* ---------- 烟花 ---------- */const cv = document.getElementById('sky'), cx = cv.getContext('2d'); let W, H, parts = [], rockets = []; function resize() {W = cv.width = innerWidth; H = cv.height = innerHeight} addEventListener('resize', resize); resize(); const COLORS = [['#ff6b95', '#ffd1dc'], ['#ffd166', '#fff3b0'], ['#a78bfa', '#e0d4ff'], ['#4dd4c4', '#c8fff4'], ['#ff9a76', '#ffd9c0']]; function rocket(x, y) {const c = COLORS[Math.floor(Math.random() * COLORS.length)]; rockets.push({x: x ?? Math.random() * W, y: H, vx: (Math.random() - .5) * 1.6, vy: -(9 + Math.random() * 3.5), ty: y ?? (H * 0.18 + Math.random() * H * 0.3), c});} function explode(x, y, c) {const n = 70 + Math.floor(Math.random() * 40); for (let i = 0; i < n; i++) {const a = Math.PI * 2 * i / n, sp = 2 + Math.random() * 4; parts.push({x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, dec: .012 + Math.random() * .014, col: Math.random() > .5 ? c[0] : c[1], r: 1.4 + Math.random() * 1.6});} } function loop() {cx.fillStyle = 'rgba(12,7,26,.22)'; cx.fillRect(0, 0, W, H); for (let i = rockets.length - 1; i >= 0; i--) {const r = rockets[i]; r.x += r.vx; r.y += r.vy; r.vy += .09; cx.beginPath(); cx.arc(r.x, r.y, 2.2, 0, 7); cx.fillStyle = r.c[1]; cx.fill(); if (r.y <= r.ty || r.vy >= 0) {explode(r.x, r.y, r.c); rockets.splice(i, 1)} } for (let i = parts.length - 1; i >= 0; i--) {const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += .045; p.vx *= .985; p.vy *= .985; p.life -= p.dec; if (p.life <= 0) {parts.splice(i, 1); continue} cx.globalAlpha = Math.max(p.life, 0); cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fillStyle = p.col; cx.fill(); cx.globalAlpha = 1;} requestAnimationFrame(loop);} loop(); setInterval(() => {if (rockets.length < 3) rocket()}, 900); cv.addEventListener('pointerdown', e => rocket(e.clientX, e.clientY)); document.addEventListener('pointerdown', e => {if (e.target.closest('button') || e.target.isContentEditable) return; if (e.clientY < innerHeight * .9) rocket(e.clientX, e.clientY);}); function burst() {for (let i = 0; i < 7; i++)setTimeout(() => rocket(), i * 180); hearts(14);}/* ---------- 飘爱心 ---------- */const EMO = ['❤', '💖', '💕', '💗', '✨', '🌸']; function hearts(n) {for (let i = 0; i < n; i++) {const s = document.createElement('div'); s.className = 'heart'; s.textContent = EMO[Math.floor(Math.random() * EMO.length)]; s.style.left = Math.random() * 100 + 'vw'; s.style.fontSize = (16 + Math.random() * 22) + 'px'; s.style.animationDuration = (4 + Math.random() * 4) + 's'; document.body.appendChild(s); setTimeout(() => s.remove(), 9000);} } setInterval(() => hearts(2), 2600);/* ---------- 倒计时 ---------- */const target = new Date(2027, 0, 1, 0, 0, 0).getTime(); const $ = id => document.getElementById(id); let fired = false; function tick() {const diff = target - Date.now(); if (diff <= 0) {$('count').style.display = 'none'; $('done').style.display = 'block'; if (!fired) {fired = true; burst(); setTimeout(burst, 1500); setTimeout(burst, 3000)} return;} $('d').textContent = Math.floor(diff / 864e5); $('h').textContent = String(Math.floor(diff / 36e5) % 24).padStart(2, '0'); $('m').textContent = String(Math.floor(diff / 6e4) % 60).padStart(2, '0'); $('s').textContent = String(Math.floor(diff / 1e3) % 60).padStart(2, '0');} tick(); setInterval(tick, 1000);/* ---------- 按钮 ---------- */function say() {const n = $('nick').textContent.trim() || '宝宝'; alert(n + '，你是我跨年的理由，也是我未来的答案 ❤\n新年快乐，我爱你我爱你我爱你我爱你我爱你我爱你……\n😁烟花可以连点哦'); burst();}</script>
+</body>
+
+</html>
